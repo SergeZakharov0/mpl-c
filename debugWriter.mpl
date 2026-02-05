@@ -29,6 +29,11 @@ addDebugProlog: [
   String addDebugString
   processor.debugInfo.strings.size 1 - @processor.@debugInfo.@cuStringNumber set
 
+  indexDwarfVersion: processor.debugInfo.lastId new;
+  processor.debugInfo.lastId 1 + @processor.@debugInfo.@lastId set
+
+  ("!" indexDwarfVersion " = !{i32 7, !\"Dwarf Version\", i32 4}" ) assembleString addDebugString
+
   indexCodeView: processor.debugInfo.lastId new;
   processor.debugInfo.lastId 1 + @processor.@debugInfo.@lastId set
 
@@ -44,7 +49,7 @@ addDebugProlog: [
 
   ("!" indexPIC " = !{i32 1, !\"PIC Level\", i32 2}") assembleString addDebugString
 
-  ("!llvm.module.flags = !{!" indexCodeView ", !" indexDebug ", !" indexPIC "}") assembleString processor.debugInfo.strings.size 5 - @processor.@debugInfo.@strings.at set
+  ("!llvm.module.flags = !{!" indexDwarfVersion ", !" indexCodeView ", !" indexDebug ", !" indexPIC "}") assembleString processor.debugInfo.strings.size 6 - @processor.@debugInfo.@strings.at set
 
   index: processor.debugInfo.lastId new;
   processor.debugInfo.lastId 1 + @processor.@debugInfo.@lastId set
