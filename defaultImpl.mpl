@@ -31,7 +31,9 @@ FailProcForProcessor: [{
       trace storageAddress 0nx = [
         FALSE
       ] [
-        (trace.name trace.line new trace.column new) " in %s at %i:%i\n\00" printf drop
+        " in "     print
+        trace.name print
+        (trace.line new trace.column new) " at %i:%i\n\00" storageAddress printf drop
         trace.prev trace addressToReference !trace
         TRUE
       ] if
