@@ -33,7 +33,6 @@ simplifyPath: [
   splittedPath: splitString;
   [
     splittedPath.success [
-
       resultPath: String;
       resultFileName: String;
 
@@ -51,7 +50,6 @@ simplifyPath: [
 
           char "\\" = char "/" = or [  # slash
             lastFragment.size 0 > [
-
               lastFragment isCurrent [ @fragments.popBack ] when
 
               lastFragment isBack
@@ -68,9 +66,18 @@ simplifyPath: [
           ] if
         ] each
 
+        isAbsolute: FALSE dynamic;
+        splittedPath.chars.size 0 > [
+          firstChar: 0 splittedPath.chars.at;
+          firstChar "\\" = [firstChar "/" =] || [TRUE !isAbsolute] when
+        ] when
         fragments.size [
           i 1 + fragments.size < [
-            i 0 > ["/" @resultPath.cat] when
+            i 0 = [
+              isAbsolute ["/" @resultPath.cat] when
+            ] [
+              "/" @resultPath.cat
+            ] if
             i fragments.at @resultPath.cat
           ] [
             i fragments.at @resultFileName.cat
@@ -154,6 +161,7 @@ stripFilename: [
 nameWithoutBadSymbols: [
   splitted: splitString;
   result: String;
+
 
   splitted.success [
     splitted.chars [
